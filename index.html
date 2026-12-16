@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TIKIP — Web Tools Gratis Lengkap: pencarian, kalkulator, konverter, BMI, to-do, catatan, pomodoro, password, teks, counter, warna, kuis, dan unduh APK.">
+<meta name="keywords" content="tikip, web tools, tools gratis, kalkulator, konverter, pencarian, apk">
+<meta name="author" content="Tim TIKIP">
+<title>TIKIP — Web Tools Gratis Lengkap</title>
+<style>
+  /* Theme & Design Tokens */
+  :root{
+    --bg:#0f1115; --bg2:#151a21; --card:#1c232d; --card2:#232b36;
+    --text:#e8eaed; --sub:#9aa0a6; --border:#2c3542;
+    --blue:#4f8cff; --blue2:#6ea8ff; --green:#34d399; --red:#f87171; --yellow:#fbbf24; --purple:#a78bfa;
+    --hover:#2a3441; --shadow:rgba(0,0,0,.5); --radius:16px;
+    --grad1:linear-gradient(135deg,#4f8cff,#a78bfa);
+    --grad2:linear-gradient(135deg,#34d399,#4f8cff);
+    --grad3:linear-gradient(135deg,#fbbf24,#f87171);
+  }
+  body.light{
+    --bg:#f4f6fb; --bg2:#eef1f7; --card:#ffffff; --card2:#f8f9fc;
+    --text:#1a1d24; --sub:#5f6368; --border:#e2e6ee;
+    --blue:#2563eb; --blue2:#3b82f6; --green:#10b981; --red:#ef4444; --yellow:#f59e0b; --purple:#8b5cf6;
+    --hover:#eef1f7; --shadow:rgba(0,0,0,.08);
+  }
+
+  /* Base Reset & Scrollbar */
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,Arial,sans-serif;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);transition:.35s;line-height:1.6;overflow-x:hidden;}
+  ::selection{background:var(--blue);color:#fff;}
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-track{background:var(--bg2);}
+  ::-webkit-scrollbar-thumb{background:var(--border);border-radius:5px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--blue);}
+
+  /* SVG Icons */
+  svg.icon{width:18px;height:18px;vertical-align:middle;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  svg.icon-sm{width:15px;height:15px;}
+  svg.icon-lg{width:22px;height:22px;}
+
+  /* Sticky Header & Navigation */
+  header{background:rgba(28,35,45,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;transition:.3s;}
+  body.light header{background:rgba(255,255,255,.85);}
+  .nav{max-width:1200px;margin:auto;display:flex;align-items:center;gap:8px;padding:12px 20px;flex-wrap:wrap;}
+  .logo{font-size:26px;font-weight:900;letter-spacing:1px;cursor:pointer;user-select:none;background:var(--grad1);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;transition:.3s;}
+  .logo:hover{filter:brightness(1.2);}
+  .nav a{text-decoration:none;color:var(--sub);font-size:14px;font-weight:600;padding:8px 14px;border-radius:10px;cursor:pointer;transition:.25s;position:relative;display:inline-flex;align-items:center;gap:6px;}
+  .nav a:hover,.nav a.active{background:var(--hover);color:var(--blue2);}
+  .nav a.active::after{content:'';position:absolute;bottom:2px;left:14px;right:14px;height:2px;background:var(--grad1);border-radius:2px;}
+  .spacer{flex:1;}
+  .clock{font-size:12px;color:var(--sub);text-align:right;line-height:1.3;min-width:150px;}
+  .theme-btn{background:var(--card2);border:1px solid var(--border);color:var(--text);padding:9px 13px;border-radius:12px;cursor:pointer;font-size:16px;transition:.25s;display:inline-flex;align-items:center;justify-content:center;}
+  .theme-btn:hover{background:var(--hover);transform:rotate(20deg) scale(1.1);border-color:var(--blue);}
+
+  /* Hero & Search */
+  .hero{text-align:center;padding:80px 20px 50px;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;top:-150px;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,var(--blue) 0%,transparent 70%);opacity:.18;pointer-events:none;animation:pulse 6s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{transform:translateX(-50%) scale(1);opacity:.15;}50%{transform:translateX(-50%) scale(1.15);opacity:.25;}}
+  .hero h1{font-size:64px;font-weight:900;margin-bottom:10px;letter-spacing:2px;background:var(--grad1);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;position:relative;z-index:1;animation:float 4s ease-in-out infinite;}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+  .hero .tagline{color:var(--text);margin-bottom:10px;font-size:19px;font-weight:600;position:relative;z-index:1;}
+  .hero .desc{color:var(--sub);margin-bottom:34px;font-size:14px;max-width:640px;margin-left:auto;margin-right:auto;position:relative;z-index:1;}
+  .searchbox{max-width:700px;margin:auto;display:flex;background:var(--card);border:1px solid var(--border);border-radius:32px;padding:8px 18px;box-shadow:0 4px 20px var(--shadow);transition:.3s;position:relative;z-index:1;align-items:center;gap:8px;}
+  .searchbox:focus-within{box-shadow:0 0 0 3px rgba(79,140,255,.3),0 4px 20px var(--shadow);border-color:var(--blue);transform:translateY(-2px);}
+  .searchbox input{flex:1;border:none;outline:none;font-size:17px;padding:10px;background:transparent;color:var(--text);}
+  .searchbox button{border:none;background:var(--grad1);color:#fff;padding:10px 26px;border-radius:26px;font-size:15px;font-weight:700;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;gap:7px;}
+  .searchbox button:hover{transform:scale(1.05);box-shadow:0 4px 14px rgba(79,140,255,.5);}
+  .quick{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+  .quick button{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:9px 18px;font-size:13px;color:var(--text);cursor:pointer;transition:.25s;font-weight:500;display:inline-flex;align-items:center;gap:7px;}
+  .quick button:hover{background:var(--hover);border-color:var(--blue);transform:translateY(-2px);}
+
+  /* Search History */
+  .history{max-width:700px;margin:18px auto 0;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 20px;display:none;position:relative;z-index:1;}
+  .history h4{font-size:13px;color:var(--sub);margin-bottom:10px;display:flex;justify-content:space-between;font-weight:700;text-transform:uppercase;letter-spacing:.5px;align-items:center;gap:8px;}
+  .history h4 span{cursor:pointer;color:var(--red);display:inline-flex;align-items:center;gap:5px;}
+  .history h4 span:hover{text-decoration:underline;}
+  .history .item{display:inline-block;background:var(--hover);padding:6px 14px;border-radius:16px;font-size:13px;margin:3px;cursor:pointer;transition:.2s;border:1px solid transparent;}
+  .history .item:hover{background:var(--border);border-color:var(--blue);}
+
+  /* Sections & Page Transitions */
+  section{max-width:1200px;margin:auto;padding:50px 20px;}
+  .page{display:none;} .page.active{display:block;animation:fadeIn .35s;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+  h2{font-size:30px;margin-bottom:8px;font-weight:800;display:flex;align-items:center;gap:10px;}
+  .sub{color:var(--sub);margin-bottom:26px;font-size:15px;}
+
+  /* Feature Cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;transition:.3s;position:relative;overflow:hidden;}
+  .card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad1);transform:scaleX(0);transform-origin:left;transition:.3s;}
+  .card:hover::before{transform:scaleX(1);}
+  .card:hover{box-shadow:0 10px 30px var(--shadow);transform:translateY(-5px);border-color:var(--blue);}
+  .card h3{font-size:18px;margin-bottom:10px;color:var(--blue2);font-weight:700;display:flex;align-items:center;gap:8px;}
+  .card p{font-size:14px;color:var(--sub);}
+  .badge{display:inline-block;background:var(--hover);color:var(--green);font-size:11px;font-weight:700;padding:4px 12px;border-radius:14px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px;}
+
+  /* About Section */
+  .about{background:var(--card);border-radius:18px;padding:36px;border:1px solid var(--border);}
+  .about h3{color:var(--green);margin:24px 0 10px;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px;}
+  .about p,.about li{color:var(--text);line-height:1.8;font-size:15px;}
+  .about ul{padding-left:24px;margin-top:8px;}
+  .about li{margin-bottom:4px;}
+
+  /* Tools Grid & Controls */
+  .tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:22px;}
+  .tool{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;transition:.3s;}
+  .tool:hover{box-shadow:0 8px 24px var(--shadow);border-color:var(--blue);transform:translateY(-3px);}
+  .tool h3{font-size:17px;margin-bottom:16px;color:var(--blue2);font-weight:700;display:flex;align-items:center;gap:8px;}
+  .tool input,.tool textarea,.tool select{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:12px;font-size:14px;background:var(--bg2);color:var(--text);outline:none;margin-bottom:10px;transition:.25s;}
+  .tool input:focus,.tool textarea:focus,.tool select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(79,140,255,.2);}
+  .tool button{background:var(--grad1);color:#fff;border:none;padding:11px 20px;border-radius:12px;font-weight:700;cursor:pointer;font-size:14px;transition:.25s;display:inline-flex;align-items:center;gap:7px;}
+  .tool button:hover{transform:scale(1.04);box-shadow:0 4px 14px rgba(79,140,255,.4);}
+  .tool .result{margin-top:12px;font-size:15px;font-weight:700;color:var(--green);min-height:22px;word-break:break-word;}
+
+  /* Calculator */
+  .calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+  .calc-grid button{background:var(--card2);color:var(--text);border:1px solid var(--border);padding:15px;border-radius:12px;font-size:17px;cursor:pointer;transition:.15s;font-weight:600;justify-content:center;}
+  .calc-grid button:hover{background:var(--hover);transform:scale(0.96);}
+  .calc-grid button.op{background:var(--blue);color:#fff;border-color:var(--blue);}
+  .calc-grid button.op:hover{background:var(--blue2);}
+  .calc-grid button.eq{background:var(--grad2);color:#fff;grid-column:span 2;border:none;}
+  .calc-display{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px;font-size:22px;text-align:right;margin-bottom:12px;min-height:56px;word-break:break-all;font-weight:700;font-family:'Courier New',monospace;}
+
+  /* To-Do List */
+  .todo-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;transition:.2s;}
+  .todo-item:hover{background:var(--hover);padding-left:8px;border-radius:8px;}
+  .todo-item input{width:auto;margin:0;cursor:pointer;accent-color:var(--blue);}
+  .todo-item.done span{text-decoration:line-through;color:var(--sub);}
+  .todo-item .del{margin-left:auto;color:var(--red);cursor:pointer;font-weight:700;padding:4px 10px;border-radius:8px;transition:.2s;}
+  .todo-item .del:hover{background:var(--hover);}
+  .bmi-out{font-size:14px;color:var(--sub);line-height:1.7;}
+  .bmi-out b{color:var(--text);font-size:20px;}
+  .progress-bar{width:100%;height:10px;background:var(--hover);border-radius:5px;overflow:hidden;margin-top:10px;}
+  .progress-fill{height:100%;background:var(--grad2);transition:.4s;border-radius:5px;}
+
+  /* Password, Text, Counter, Color */
+  .password-box{background:var(--bg2);border:1px dashed var(--border);border-radius:12px;padding:16px;font-family:'Courier New',monospace;font-size:16px;word-break:break-all;margin-top:10px;min-height:54px;font-weight:700;color:var(--green);}
+  .copy-btn{background:var(--grad2);color:#fff;border:none;padding:9px 18px;border-radius:10px;font-weight:700;cursor:pointer;font-size:13px;margin-top:10px;transition:.25s;display:inline-flex;align-items:center;gap:6px;}
+  .copy-btn:hover{transform:scale(1.05);}
+  .text-transform-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .text-transform-btns button{background:var(--card2);color:var(--text);border:1px solid var(--border);padding:9px 16px;border-radius:10px;font-size:13px;cursor:pointer;transition:.2s;font-weight:600;}
+  .text-transform-btns button:hover{background:var(--hover);border-color:var(--blue);transform:translateY(-2px);}
+  .counter-display{font-size:44px;font-weight:900;text-align:center;margin:12px 0;background:var(--grad1);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+  .counter-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+  .counter-btns button{background:var(--grad1);color:#fff;border:none;padding:11px 20px;border-radius:12px;font-weight:700;cursor:pointer;font-size:14px;transition:.25s;}
+  .counter-btns button:hover{transform:scale(1.06);}
+  .counter-btns button.reset{background:var(--grad3);}
+  .color-picker-row{display:flex;gap:12px;align-items:center;margin-top:10px;}
+  .color-picker-row input{width:70px;height:46px;padding:2px;cursor:pointer;border-radius:10px;border:1px solid var(--border);background:var(--bg2);}
+  .color-picker-row .color-preview{flex:1;height:46px;border-radius:12px;border:1px solid var(--border);transition:.3s;}
+
+  /* Download Banner, Updates & Subscription */
+  .download{background:var(--grad1);color:#fff;border-radius:20px;padding:44px;text-align:center;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(79,140,255,.35);}
+  .download::before{content:'';position:absolute;top:-50%;right:-10%;width:300px;height:300px;background:rgba(255,255,255,.15);border-radius:50%;pointer-events:none;}
+  .download h2{color:#fff;position:relative;justify-content:center;}
+  .download p{opacity:.95;margin-bottom:26px;position:relative;}
+  .btn-dl{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--blue);font-weight:800;padding:16px 36px;border-radius:32px;text-decoration:none;font-size:16px;margin:6px;transition:.3s;box-shadow:0 4px 14px rgba(0,0,0,.2);position:relative;}
+  .btn-dl:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 8px 22px rgba(0,0,0,.3);}
+  .notif{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px;}
+  .notif-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--border);transition:.2s;}
+  .notif-item:hover{background:var(--hover);padding-left:10px;border-radius:10px;}
+  .notif-item:last-child{border-bottom:none;}
+  .dot{width:10px;height:10px;background:var(--green);border-radius:50%;margin-top:7px;flex-shrink:0;box-shadow:0 0 0 4px rgba(52,211,153,.2);animation:blink 2s infinite;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:.5;}}
+  .notif-item h4{font-size:15px;margin-bottom:4px;font-weight:700;}
+  .notif-item p{font-size:13px;color:var(--sub);}
+  .subscribe{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;}
+  .subscribe input{flex:1;min-width:200px;padding:13px 18px;border:1px solid var(--border);border-radius:12px;font-size:14px;outline:none;background:var(--bg2);color:var(--text);transition:.25s;}
+  .subscribe input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(79,140,255,.2);}
+  .subscribe button{background:var(--grad1);color:#fff;border:none;padding:13px 26px;border-radius:12px;font-weight:700;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;gap:7px;}
+  .subscribe button:hover{transform:scale(1.04);box-shadow:0 4px 14px rgba(79,140,255,.4);}
+
+  /* FAQ Accordion & Stats */
+  .accordion{border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:12px;background:var(--card);transition:.3s;}
+  .accordion:hover{border-color:var(--blue);}
+  .accordion-header{background:var(--card2);padding:16px 20px;cursor:pointer;font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:center;transition:.2s;gap:10px;}
+  .accordion-header:hover{background:var(--hover);}
+  .accordion-body{padding:0 20px;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s;font-size:14px;color:var(--sub);}
+  .accordion-body.open{max-height:320px;padding:16px 20px;}
+  .accordion-arrow{transition:.35s;display:inline-flex;}
+  .accordion-arrow.open{transform:rotate(180deg);}
+  .stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:24px;}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;text-align:center;transition:.3s;}
+  .stat:hover{border-color:var(--blue);transform:translateY(-4px);box-shadow:0 6px 18px var(--shadow);}
+  .stat b{display:block;font-size:28px;font-weight:900;background:var(--grad1);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+  .stat span{font-size:13px;color:var(--sub);font-weight:600;}
+
+  /* Footer, Toast & Back to Top */
+  footer{background:var(--card);color:var(--sub);text-align:center;padding:36px 20px;font-size:13px;margin-top:50px;border-top:1px solid var(--border);}
+  .footer-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;}
+  .footer-links a{cursor:pointer;color:var(--sub);transition:.2s;font-weight:600;display:inline-flex;align-items:center;gap:6px;}
+  .footer-links a:hover{color:var(--blue2);}
+  .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--grad1);color:#fff;padding:14px 28px;border-radius:14px;font-size:14px;font-weight:700;opacity:0;transition:.35s;z-index:999;box-shadow:0 6px 20px rgba(0,0,0,.3);display:inline-flex;align-items:center;gap:8px;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  .back-to-top{position:fixed;bottom:26px;right:26px;background:var(--grad1);color:#fff;border:none;width:50px;height:50px;border-radius:50%;font-size:20px;cursor:pointer;box-shadow:0 6px 18px rgba(79,140,255,.5);opacity:0;pointer-events:none;transition:.3s;z-index:99;display:inline-flex;align-items:center;justify-content:center;}
+  .back-to-top.show{opacity:1;pointer-events:auto;}
+  .back-to-top:hover{transform:scale(1.12) translateY(-3px);}
+
+  /* Quiz */
+  .quiz-question{font-size:16px;font-weight:700;margin-bottom:14px;}
+  .quiz-option{display:block;width:100%;text-align:left;background:var(--card2);border:1px solid var(--border);padding:13px 18px;border-radius:12px;margin-bottom:9px;cursor:pointer;font-size:14px;color:var(--text);transition:.2s;font-weight:500;}
+  .quiz-option:hover{background:var(--hover);border-color:var(--blue);transform:translateX(4px);}
+  .quiz-option.correct{background:var(--green);color:#fff;border-color:var(--green);}
+  .quiz-option.wrong{background:var(--red);color:#fff;border-color:var(--red);}
+  .quiz-result{font-size:15px;font-weight:700;margin-top:14px;color:var(--green);}
+  .quiz-btn{background:var(--grad1);color:#fff;border:none;padding:11px 20px;border-radius:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px;}
+
+  /* Mobile Responsiveness */
+  @media(max-width:700px){
+    .hero h1{font-size:38px;}
+    .clock{display:none;}
+    .nav{gap:4px;padding:10px 14px;}
+    .nav a{font-size:12px;padding:6px 9px;}
+    .logo{font-size:22px;}
+    .tools-grid{grid-template-columns:1fr;}
+    .download{padding:30px 20px;}
+    section{padding:36px 16px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- SVG Icon Sprite Definitions -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8" y2="11.01"/><line x1="12" y1="11" x2="12" y2="11.01"/><line x1="16" y1="11" x2="16" y2="11.01"/><line x1="8" y1="15" x2="8" y2="15.01"/><line x1="12" y1="15" x2="12" y2="15.01"/><line x1="16" y1="15" x2="16" y2="15.01"/><line x1="8" y1="19" x2="16" y2="19"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 8.7L15.3 2.7a1 1 0 0 0-1.4 0L2.7 13.9a1 1 0 0 0 0 1.4l6 6a1 1 0 0 0 1.4 0L21.3 10.1a1 1 0 0 0 0-1.4z"/><line x1="7" y1="17" x2="9" y2="15"/><line x1="11" y1="13" x2="13" y2="11"/><line x1="15" y1="9" x2="17" y2="7"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a4 4 0 0 0 6 0z"/><path d="M19 7l-3 7a4 4 0 0 0 6 0z"/><path d="M8 21h8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-check-square" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0 0 20 2 2 0 0 0 2-2v-1a2 2 0 0 1 2-2h1a4 4 0 0 0 4-4 10 10 0 0 0-9-11z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9.5 2a2.5 2.5 0 0 0-2.5 2.5v1A3 3 0 0 0 4 8.5a3 3 0 0 0 .5 1.7A3 3 0 0 0 4 15a3 3 0 0 0 2.5 3v1a2.5 2.5 0 0 0 5 0V4.5A2.5 2.5 0 0 0 9.5 2z"/><path d="M14.5 2A2.5 2.5 0 0 1 17 4.5v1A3 3 0 0 1 20 8.5a3 3 0 0 1-.5 1.7A3 3 0 0 1 20 15a3 3 0 0 1-2.5 3v1a2.5 2.5 0 0 1-5 0V4.5A2.5 2.5 0 0 1 14.5 2z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-package" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="8.01"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12" y2="17.01"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22 6 12 13 2 6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 21 9 13 15 13 15 21"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-2.4z"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/></symbol>
+  <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><line x1="10" y1="6" x2="18" y2="6"/><line x1="10" y1="10" x2="18" y2="10"/><line x1="10" y1="14" x2="14" y2="14"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2"/><path d="M5 11v11"/><path d="M15 2v20"/><path d="M15 8c-1.7 0-3 1.3-3 3s1.3 3 3 3"/></symbol>
+  <symbol id="i-run" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M7 21l3-6 3 2 1 4"/><path d="M10 15l-2-4 4-2 3 2 3 1"/></symbol>
+  <symbol id="i-money" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><line x1="6" y1="12" x2="6" y2="12.01"/><line x1="18" y1="12" x2="18" y2="12.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9.3 16.5 13.7 18.4 21 12 17 5.6 21 7.5 13.7 2 9.3 9 9 12 2"/></symbol>
+</svg>
+
+<!-- Navigation Bar -->
+<header>
+  <nav class="nav">
+    <div class="logo" onclick="showPage('home')">TIKIP</div>
+    <a onclick="showPage('home')" class="nav-link active" data-page="home"><svg class="icon icon-sm"><use href="#i-home"/></svg>Pencarian</a>
+    <a onclick="showPage('tools')" class="nav-link" data-page="tools"><svg class="icon icon-sm"><use href="#i-tools"/></svg>Tools</a>
+    <a onclick="showPage('tentang')" class="nav-link" data-page="tentang"><svg class="icon icon-sm"><use href="#i-info"/></svg>Tentang</a>
+    <a onclick="showPage('faq')" class="nav-link" data-page="faq"><svg class="icon icon-sm"><use href="#i-help"/></svg>FAQ</a>
+    <a onclick="showPage('update')" class="nav-link" data-page="update"><svg class="icon icon-sm"><use href="#i-bell"/></svg>Update</a>
+    <div class="spacer"></div>
+    <div class="clock" id="clock"></div>
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" title="Ganti tema"><svg class="icon"><use href="#i-sun"/></svg></button>
+  </nav>
+</header>
+
+<!-- PAGE: HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <h1>TIKIP</h1>
+    <p class="tagline">Web Tools Gratis & Pencarian Cepat</p>
+    <p class="desc">TIKIP adalah kumpulan tools gratis dalam satu halaman: mesin pencari, kalkulator, konverter satuan, kalkulator BMI, daftar tugas, catatan cepat, timer pomodoro, generator password, pengubah teks, penghitung angka, pemilih warna, kuis, dan unduh APK. Semua bisa dipakai tanpa daftar, tanpa bayar, dan data tersimpan di browser kamu sendiri.</p>
+    <div class="searchbox">
+      <svg class="icon" style="color:var(--sub)"><use href="#i-search"/></svg>
+      <input id="q" type="text" placeholder="Cari apa saja di TIKIP...">
+      <button onclick="cari()"><svg class="icon icon-sm"><use href="#i-search"/></svg>Cari</button>
+    </div>
+    <div class="quick">
+      <button onclick="quick('tips produktif')"><svg class="icon icon-sm"><use href="#i-lightbulb"/></svg>Tips produktif</button>
+      <button onclick="quick('cara belajar cepat')"><svg class="icon icon-sm"><use href="#i-book"/></svg>Belajar cepat</button>
+      <button onclick="quick('berita teknologi')"><svg class="icon icon-sm"><use href="#i-news"/></svg>Berita teknologi</button>
+      <button onclick="quick('resep masakan')"><svg class="icon icon-sm"><use href="#i-food"/></svg>Resep masakan</button>
+      <button onclick="quick('olahraga ringan')"><svg class="icon icon-sm"><use href="#i-run"/></svg>Olahraga ringan</button>
+      <button onclick="quick('cara hemat uang')"><svg class="icon icon-sm"><use href="#i-money"/></svg>Hemat uang</button>
+    </div>
+    <div class="history" id="history">
+      <h4><svg class="icon icon-sm"><use href="#i-clock"/></svg>Riwayat Pencarian <span onclick="clearHistory()"><svg class="icon icon-sm"><use href="#i-trash"/></svg>Hapus semua</span></h4>
+      <div id="historyItems"></div>
+    </div>
+  </div>
+  <section>
+    <h2><svg class="icon icon-lg" style="color:var(--blue2)"><use href="#i-sparkle"/></svg>Fungsi Web Tools TIKIP</h2>
+    <p class="sub">Semua gratis, semua di satu tempat. Pilih yang kamu butuhkan.</p>
+    <div class="cards">
+      <div class="card"><span class="badge">Pencarian</span><h3><svg class="icon"><use href="#i-search"/></svg>Mesin Pencari</h3><p>Cari informasi apa pun. TIKIP mengarahkan ke hasil pencarian Google secara langsung, cepat, dan tanpa ribet.</p></div>
+      <div class="card"><span class="badge">Hitung</span><h3><svg class="icon"><use href="#i-calc"/></svg>Kalkulator & Konverter</h3><p>Hitung cepat dengan tombol, konversi satuan km↔m, kg↔g, °C↔°F, dan cek BMI.</p></div>
+      <div class="card"><span class="badge">Produktif</span><h3><svg class="icon"><use href="#i-check-square"/></svg>To-do & Pomodoro</h3><p>Catat tugas harian dan atur waktu fokus 25 menit agar kerja lebih efektif.</p></div>
+      <div class="card"><span class="badge">Keamanan</span><h3><svg class="icon"><use href="#i-lock"/></svg>Generator Password</h3><p>Buat password acak yang kuat dengan panjang dan karakter yang bisa diatur.</p></div>
+      <div class="card"><span class="badge">Teks</span><h3><svg class="icon"><use href="#i-text"/></svg>Pengubah Teks</h3><p>Ubah teks jadi huruf besar, kecil, kapitalisasi otomatis, atau dibalik.</p></div>
+      <div class="card"><span class="badge">Lainnya</span><h3><svg class="icon"><use href="#i-hash"/></svg>Counter & Warna</h3><p>Penghitung angka sederhana dan pemilih warna dengan preview langsung.</p></div>
+      <div class="card"><span class="badge">Kuis</span><h3><svg class="icon"><use href="#i-brain"/></svg>Kuis Cepat</h3><p>Uji pengetahuanmu dengan kuis interaktif singkat.</p></div>
+      <div class="card"><span class="badge">APK</span><h3><svg class="icon"><use href="#i-package"/></svg>Unduh APK</h3><p>Unduh TIKIP Park AI langsung dari MediaFire.</p></div>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><b>12+</b><span>Tools Gratis</span></div>
+      <div class="stat"><b>0</b><span>Biaya</span></div>
+      <div class="stat"><b>100%</b><span>Gratis</span></div>
+      <div class="stat"><b>Local</b><span>Data di Browser</span></div>
+    </div>
+  </section>
+</div>
+
+<!-- PAGE: TOOLS -->
+<div class="page" id="page-tools">
+  <section>
+    <h2><svg class="icon icon-lg" style="color:var(--blue2)"><use href="#i-tools"/></svg>Tools Gratis</h2>
+    <p class="sub">Kalkulator, konverter, BMI, to-do, catatan, pomodoro, password, teks, counter, warna, dan kuis.</p>
+    <div class="tools-grid">
+
+      <!-- KALKULATOR -->
+      <div class="tool">
+        <h3><svg class="icon"><use href="#i-calc"/></svg>Kalkulator</h3>
+        <div class="calc-display" id="calcDisplay">0</div>
+        <div class="calc-grid">
+          <button onclick="calc('7')">7</button><button onclick="calc('8')">8</button><button onclick="calc('9')">9</button><button class="op" onclick="calc('/')">÷</button>
+          <button onclick="calc('4')">4</button><button onclick="calc('5')">5</button><button onclick="calc('6')">6</button><button class="op" onclick="calc('*')">×</button>
+          <button onclick="calc('1')">1</button><button onclick="calc('2')">2</button><button onclick="calc('3')">3</button><button class="op" onclick="calc('-')">−</button>
+          <button onclick="calc('0')">0</button><button onclick="calc('.')">.</button><button class="op" onclick="calc('+')">+</button><button class="op" onclick="calcClear()">C</button>
+          <button class="eq" onclick="calcEqual()">=</button><button class="op" onclick="calcBack()">⌫</button>
+        </div>
+      </div>
+
+      <!-- KONVERTER -->
+      <div class="tool">
+        <h3><svg class="icon"><use href="#i-ruler"/></svg>Konverter Satuan</h3>
+        <select id="convType" onchange="convUpdate()">
+          <option value="km">Kilometer → Meter</option>
+          <option value="m">Meter → Kilometer</option>
+          <option value="kg">Kilogram → Gram</option>
+          <option value="g">Gram → Kilogram</option>
+          <option value="c">Celsius → Fahrenheit</option>
+          <option value="f">Fahrenheit → Celsius</option>
+          <option value="cm">Centimeter → Meter</option>
+          <option value="mcm">Meter → Centimeter</option>
+        </select>
+        <input id="convInput" type="number" placeholder="Masukkan nilai...">
+        <button onclick="convDo()"><svg class="icon icon-sm"><use href="#i-zap"/></svg>Konversi</button>
+        <div class="result" id="convResult"></div>
+      </div>
+
+      <!-- BMI -->
+      <div class="tool">
+        <h3><svg class="icon"><use href="#i-scale"/></svg>Kalkulator BMI</h3>
+        <input id="bmiW" type="number" placeholder="Berat (kg)">
+        <input id="bmiH" type="number" placeholder="Tinggi (cm)">
+        <button onclick="hitungBMI()"><svg class="icon icon-sm"><use href="#i-calc"/></svg>Hitung BMI</button>
+        <div class="result" id="bmiResult"></div>
+        <div class="bmi-out" id="bmiDesc"></div>
+      </div>
+
+      <!-- TO-DO -->
+      <div class="tool">
+        <h3><svg class="icon"><use href="#i-check-square"/></svg>Daftar Tugas</h3>
+        <input id="todoInput" type="text" placeholder="Tambah tugas baru...">
+        <button onclick="addTodo()"><svg class="icon icon-sm"><use href="#i-check"/></svg>Tambah</button>
+        <div id="todoList" style="margin-top:12px;"></div>
+        <div class="progress-bar"><div class="progress-fill" id="todoProgress" style="width:0%;"></div></div>
+        <div class="bmi-out" id="todoStat" style="margin-top:8px;"></div>
+      </div>
+
+      <!-- CATATAN -->
+      <div class="tool">
+        <h3><svg class="icon"><use href="#i-note"/></svg>Catatan Cepat</h3>
+        <textarea id="note" rows="5" placeholder="Tulis catatan di sini..."></textarea>
+        <button onclick="saveNote()"><svg class="icon icon-sm"><use href="#i-check"/></svg>Simpan</button>
+        <button onclick="loadNote()" style="background:var(--grad2);margin-left:6px;"><svg class="icon icon-sm"><use href="#i-reset"/></svg>Muat</button>
+        <button onclick="clearNote()" style="background:var(--grad3);margin-left:6px;"><svg class="icon icon-sm"><use href="#i-trash"/></svg>Hapus</button>
+        <div class="result" id="noteMsg"></div>
+      </div>
+
+      <!-- POMODORO -->
+      <div class="tool">
+        <h3><svg class="icon"><use href="#i-clock"/></svg>Timer Pomodoro</h3>
+        <div class="calc-display" id="pomoDisplay" style="text-align:center;font-size:34px;">25:00</div>
+        <button onclick="pomoStart()"><svg class="icon icon-sm"><use href="#i-play"/></svg>Mulai</button>
+        <button onclick="pomoPause()" style="background:var(--grad2);margin-left:6px;"><svg class="icon icon-sm"><use href="#i-pause"/></svg>Jeda</button>
+        <button onclick="pomoReset()" style="background:var(--grad3);margin-left:6px;"><svg class="icon icon-sm"><use href="#i-reset"/></svg>Reset</button>
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="tool">
+        <h3><svg class="icon"><use href="#i-lock"/></svg>Generator Password</h3>
+        <input id="passLen" type="number" value="12" min="4" max="64" placeholder="Panjang password">
+        <button onclick="generatePassword()"><svg class="icon icon-sm"><use href="#i-zap"/></svg>Buat Password</button>
+        <div class="password-box" id="passwordBox">Klik tombol untuk membuat password...</div>
+        <button class="copy-btn" onclick="copyPassword()"><svg class="icon icon-sm"><use href="#i-copy"/></svg>Salin</button>
+        <div class="result" id="passMsg"></div>
+      </div>
+
+      <!-- TEXT TRANSFORM -->
+      <div class="tool">
+        <h3><svg class="icon"><use href="#i-text"/></svg>Pengubah Teks</h3>
+        <textarea id="textInput" rows="4" placeholder="Masukkan teks..."></textarea>
+        <div class="text-transform-btns">
+          <button onclick="transformText('upper')">HURUF BESAR</button>
+          <button onclick="transformText('lower')">huruf kecil</button>
+          <button onclick="transformText('capital')">Kapitalisasi</button>
+          <button onclick="transformText('reverse')">Balik</button>
+        </div>
+        <div class="result" id="textResult"></div>
+      </div>
+
+      <!-- COUNTER -->
+      <div class="tool">
+        <h3><svg class="icon"><use href="#i-hash"/></svg>Penghitung Angka</h3>
+        <div class="counter-display" id="counterDisplay">0</div>
+        <div class="counter-btns">
+          <button onclick="counterAdd(1)">+1</button>
+          <button onclick="counterAdd(5)">+5</button>
+          <button onclick="counterAdd(-1)">-1</button>
+          <button class="reset" onclick="counterReset()">Reset</button>
+        </div>
+      </div>
+
+      <!-- COLOR PICKER -->
+      <div class="tool">
+        <h3><svg class="icon"><use href="#i-palette"/></svg>Pemilih Warna</h3>
+        <div class="color-picker-row">
+          <input type="color" id="colorInput" value="#4f8cff" onchange="updateColor()">
+          <div class="color-preview" id="colorPreview" style="background:#4f8cff;"></div>
+        </div>
+        <div class="result" id="colorCode" style="margin-top:10px;">#4f8cff</div>
+      </div>
+
+      <!-- QUIZ -->
+      <div class="tool">
+        <h3><svg class="icon"><use href="#i-brain"/></svg>Kuis Cepat</h3>
+        <div id="quizBox"></div>
+        <div class="quiz-result" id="quizResult"></div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- PAGE: TENTANG -->
+<div class="page" id="page-tentang">
+  <section>
+    <h2><svg class="icon icon-lg" style="color:var(--blue2)"><use href="#i-info"/></svg>Tentang TIKIP</h2>
+    <p class="sub">Tools gratis untuk semua.</p>
+    <div class="about">
+      <h3><svg class="icon"><use href="#i-sparkle"/></svg>Apa itu TIKIP?</h3>
+      <p>TIKIP adalah web tools gratis yang menggabungkan mesin pencari, kalkulator, konverter satuan, kalkulator BMI, daftar tugas, catatan cepat, timer pomodoro, generator password, pengubah teks, penghitung angka, pemilih warna, dan kuis dalam satu halaman. Semua fitur bisa dipakai tanpa daftar dan tanpa bayar.</p>
+      <h3><svg class="icon"><use href="#i-star"/></svg>Fitur Utama</h3>
+      <ul>
+        <li><b>Pencarian</b> — cari apa saja, diarahkan ke hasil Google.</li>
+        <li><b>Kalkulator</b> — hitung cepat dengan tombol.</li>
+        <li><b>Konverter</b> — km↔m, kg↔g, °C↔°F, cm↔m.</li>
+        <li><b>BMI</b> — cek indeks massa tubuh.</li>
+        <li><b>To-do</b> — daftar tugas harian dengan progress bar.</li>
+        <li><b>Catatan</b> — catatan cepat tersimpan di browser.</li>
+        <li><b>Pomodoro</b> — timer fokus 25 menit.</li>
+        <li><b>Password</b> — generator password acak yang kuat.</li>
+        <li><b>Teks</b> — ubah huruf besar/kecil/balik.</li>
+        <li><b>Counter</b> — penghitung angka sederhana.</li>
+        <li><b>Warna</b> — pemilih warna dengan preview.</li>
+        <li><b>Kuis</b> — uji pengetahuan dengan kuis singkat.</li>
+      </ul>
+      <h3><svg class="icon"><use href="#i-user"/></svg>Siapa Pembuat TIKIP?</h3>
+      <p>TIKIP dibuat sebagai proyek web tools gratis untuk membantu aktivitas sehari-hari. Kamu bisa menyebut pembuatnya <b>Tim TIKIP</b> — silakan ganti nama ini sesuai keinginanmu.</p>
+      <h3><svg class="icon"><use href="#i-shield"/></svg>Catatan</h3>
+      <p>Semua data (riwayat, catatan, to-do, tema) tersimpan di browser kamu sendiri (localStorage). Tidak ada data yang dikirim ke server.</p>
+      <div class="stat-row">
+        <div class="stat"><b>12+</b><span>Tools</span></div>
+        <div class="stat"><b>0</b><span>Biaya</span></div>
+        <div class="stat"><b>Local</b><span>Data</span></div>
+        <div class="stat"><b>Gratis</b><span>Selamanya</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PAGE: FAQ -->
+<div class="page" id="page-faq">
+  <section>
+    <h2><svg class="icon icon-lg" style="color:var(--blue2)"><use href="#i-help"/></svg>FAQ — Pertanyaan yang Sering Diajukan</h2>
+    <p class="sub">Jawaban singkat untuk pertanyaan umum tentang TIKIP.</p>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">Apakah TIKIP gratis? <span class="accordion-arrow"><svg class="icon icon-sm"><use href="#i-chevron-down"/></svg></span></div>
+      <div class="accordion-body">Ya, semua fitur di TIKIP gratis dan bisa dipakai tanpa daftar. Tidak ada biaya tersembunyi.</div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">Apakah data saya aman? <span class="accordion-arrow"><svg class="icon icon-sm"><use href="#i-chevron-down"/></svg></span></div>
+      <div class="accordion-body">Semua data (riwayat pencarian, catatan, to-do, tema) tersimpan di browser kamu sendiri menggunakan localStorage. Tidak ada data yang dikirim ke server.</div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">Apakah TIKIP butuh internet? <span class="accordion-arrow"><svg class="icon icon-sm"><use href="#i-chevron-down"/></svg></span></div>
+      <div class="accordion-body">Hanya fitur pencarian yang butuh internet (karena mengarah ke Google). Tools lain seperti kalkulator, konverter, BMI, to-do, catatan, pomodoro, password, teks, counter, dan warna bisa dipakai offline setelah halaman dimuat.</div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">Bagaimana cara mengganti tema? <span class="accordion-arrow"><svg class="icon icon-sm"><use href="#i-chevron-down"/></svg></span></div>
+      <div class="accordion-body">Klik tombol matahari/bulan di kanan atas header. Tema akan tersimpan otomatis dan tetap dipakai saat kamu membuka lagi halaman ini.</div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">Apakah riwayat pencarian bisa dihapus? <span class="accordion-arrow"><svg class="icon icon-sm"><use href="#i-chevron-down"/></svg></span></div>
+      <div class="accordion-body">Bisa. Di bawah kotak pencarian ada bagian "Riwayat Pencarian" dengan tombol "Hapus semua". Klik untuk menghapus seluruh riwayat.</div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">Apakah TIKIP bisa dipakai di HP? <span class="accordion-arrow"><svg class="icon icon-sm"><use href="#i-chevron-down"/></svg></span></div>
+      <div class="accordion-body">Bisa. TIKIP responsif dan bisa dibuka di browser HP. Tampilan menyesuaikan ukuran layar.</div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">Apakah ada iklan? <span class="accordion-arrow"><svg class="icon icon-sm"><use href="#i-chevron-down"/></svg></span></div>
+      <div class="accordion-body">Tidak ada iklan di TIKIP. Halaman ini murni tools gratis tanpa iklan.</div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">Bagaimana cara menghubungi pembuat? <span class="accordion-arrow"><svg class="icon icon-sm"><use href="#i-chevron-down"/></svg></span></div>
+      <div class="accordion-body">Kamu bisa mengganti nama pembuat di halaman Tentang sesuai keinginanmu. TIKIP adalah proyek tools gratis untuk semua.</div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">Apakah TIKIP open source? <span class="accordion-arrow"><svg class="icon icon-sm"><use href="#i-chevron-down"/></svg></span></div>
+      <div class="accordion-body">Kode TIKIP sepenuhnya bisa kamu lihat, salin, dan modifikasi karena berupa satu file HTML. Silakan gunakan sesuai kebutuhan.</div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">Apakah ada batasan penggunaan? <span class="accordion-arrow"><svg class="icon icon-sm"><use href="#i-chevron-down"/></svg></span></div>
+      <div class="accordion-body">Tidak ada batasan. Kamu bisa memakai semua tools sebanyak yang kamu mau, kapan pun, tanpa batas.</div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">Apakah APK TIKIP aman? <span class="accordion-arrow"><svg class="icon icon-sm"><use href="#i-chevron-down"/></svg></span></div>
+      <div class="accordion-body">APK diunduh dari MediaFire. Pastikan kamu memindai file dengan antivirus sebelum instal, dan hanya instal dari sumber yang kamu percaya.</div>
+    </div>
+  </section>
+</div>
+
+<!-- PAGE: UPDATE -->
+<div class="page" id="page-update">
+  <section>
+    <h2><svg class="icon icon-lg" style="color:var(--blue2)"><use href="#i-bell"/></svg>Update & Pemberitahuan</h2>
+    <p class="sub">Info pembaruan terbaru TIKIP dan tautan unduh APK.</p>
+
+    <div class="download" style="margin-bottom:26px;">
+      <h2><svg class="icon icon-lg"><use href="#i-package"/></svg>Unduh TIKIP APK</h2>
+      <p>Versi terbaru TIKIP Park AI — gratis, langsung dari MediaFire.</p>
+      <a class="btn-dl" href="https://www.mediafire.com/file/25tqkhnqja6mh8p/tikip+park+ai_1+(1).apk/file" target="_blank" rel="noopener"><svg class="icon"><use href="#i-download"/></svg>Unduh APK (MediaFire)</a>
+      <p style="margin-top:18px;font-size:13px;opacity:.9;">*Pastikan mengunduh dari sumber resmi. Aktifkan "Install from unknown sources" jika diminta.</p>
+    </div>
+
+    <div class="notif" style="margin-bottom:26px;">
+      <h3 style="margin-bottom:14px;color:var(--blue2);display:flex;align-items:center;gap:8px;"><svg class="icon"><use href="#i-info"/></svg>Info APK</h3>
+      <div class="notif-item"><div class="dot"></div><div><h4>Nama File</h4><p>tikip park ai_1 (1).apk</p></div></div>
+      <div class="notif-item"><div class="dot"></div><div><h4>Versi</h4><p>5.8</p></div></div>
+      <div class="notif-item"><div class="dot"></div><div><h4>Ukuran</h4><p>8 MB</p></div></div>
+      <div class="notif-item"><div class="dot"></div><div><h4>Sumber</h4><p>MediaFire — file hosting gratis</p></div></div>
+      <div class="notif-item"><div class="dot"></div><div><h4>Kompatibilitas</h4><p>Android 10–16</p></div></div>
+    </div>
+
+    <div class="notif">
+      <h3 style="margin-bottom:14px;color:var(--blue2);display:flex;align-items:center;gap:8px;"><svg class="icon"><use href="#i-bell"/></svg>Daftar Pembaruan</h3>
+      <div class="notif-item"><div class="dot"></div><div><h4>Tools Baru: BMI & Pomodoro</h4><p>Kalkulator BMI dan timer pomodoro ditambahkan ke halaman Tools.</p></div></div>
+      <div class="notif-item"><div class="dot"></div><div><h4>Generator Password</h4><p>Buat password acak yang kuat dengan panjang yang bisa diatur.</p></div></div>
+      <div class="notif-item"><div class="dot"></div><div><h4>Pengubah Teks</h4><p>Ubah teks jadi huruf besar, kecil, kapitalisasi, atau balik.</p></div></div>
+      <div class="notif-item"><div class="dot"></div><div><h4>Penghitung Angka & Pemilih Warna</h4><p>Counter sederhana dan color picker dengan preview.</p></div></div>
+      <div class="notif-item"><div class="dot"></div><div><h4>Mode Gelap & Terang</h4><p>Dua tema tersedia dan tersimpan otomatis.</p></div></div>
+      <div class="notif-item"><div class="dot"></div><div><h4>Riwayat Pencarian</h4><p>Riwayat pencarian tersimpan di browser dan bisa dihapus.</p></div></div>
+      <div class="notif-item"><div class="dot"></div><div><h4>FAQ Lengkap</h4><p>Halaman FAQ dengan accordion untuk pertanyaan umum.</p></div></div>
+      <div class="notif-item"><div class="dot"></div><div><h4>Link Unduh APK</h4><p>Tombol unduh APK TIKIP Park AI langsung ke MediaFire.</p></div></div>
+      <div class="notif-item"><div class="dot"></div><div><h4>Kuis Cepat</h4><p>Uji pengetahuan dengan kuis interaktif singkat.</p></div></div>
+
+      <div class="subscribe">
+        <input id="email" type="email" placeholder="Masukkan email untuk notifikasi update...">
+        <button onclick="subscribe()"><svg class="icon icon-sm"><use href="#i-mail"/></svg>Berlangganan</button>
+      </div>
+      <p id="msg" style="margin-top:10px;font-size:13px;color:var(--green);"></p>
+    </div>
+  </section>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-links">
+    <a onclick="showPage('home')"><svg class="icon icon-sm"><use href="#i-home"/></svg>Pencarian</a>
+    <a onclick="showPage('tools')"><svg class="icon icon-sm"><use href="#i-tools"/></svg>Tools</a>
+    <a onclick="showPage('tentang')"><svg class="icon icon-sm"><use href="#i-info"/></svg>Tentang</a>
+    <a onclick="showPage('faq')"><svg class="icon icon-sm"><use href="#i-help"/></svg>FAQ</a>
+    <a onclick="showPage('update')"><svg class="icon icon-sm"><use href="#i-bell"/></svg>Update</a>
+  </div>
+  <p>TIKIP Web Tools — tools gratis untuk semua. Dibuat dengan sepenuh hati.</p>
+  <p style="margin-top:6px;font-size:12px;">© 2025 TIKIP. Semua data tersimpan di browser kamu sendiri.</p>
+</footer>
+
+<!-- Floating Controls & Toast -->
+<button class="back-to-top" id="backToTop" onclick="scrollToTop()" title="Kembali ke atas"><svg class="icon"><use href="#i-arrow-up"/></svg></button>
+<div class="toast" id="toast"></div>
+
+<script>
+// Theme toggle persisted in localStorage
+function toggleTheme(){
+  document.body.classList.toggle('light');
+  const btn = document.getElementById('themeBtn');
+  const light = document.body.classList.contains('light');
+  btn.innerHTML = light ? '<svg class="icon"><use href="#i-moon"/></svg>' : '<svg class="icon"><use href="#i-sun"/></svg>';
+  localStorage.setItem('tikip-theme', light ? 'light' : 'dark');
+  showToast(light ? 'Mode terang aktif' : 'Mode gelap aktif');
+}
+if(localStorage.getItem('tikip-theme') === 'light'){
+  document.body.classList.add('light');
+  document.getElementById('themeBtn').innerHTML = '<svg class="icon"><use href="#i-moon"/></svg>';
+}
+
+// SPA page navigation
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === name);
+  });
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// Live Indonesian date and time clock
+function updateClock(){
+  const now = new Date();
+  const opts = { weekday:'long', day:'numeric', month:'long', year:'numeric' };
+  const date = now.toLocaleDateString('id-ID', opts);
+  const time = now.toLocaleTimeString('id-ID');
+  document.getElementById('clock').innerHTML = date + '<br><b>' + time + '</b>';
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// Toast notification helper
+let toastTimeout;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// Back to top button visibility & action
+window.addEventListener('scroll', function(){
+  const btn = document.getElementById('backToTop');
+  btn.classList.toggle('show', window.scrollY > 400);
+});
+function scrollToTop(){
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// Search history & Google search redirection
+let historyArr = JSON.parse(localStorage.getItem('tikip-history') || '[]');
+function saveHistory(q){
+  historyArr = [q, ...historyArr.filter(x => x !== q)].slice(0, 8);
+  localStorage.setItem('tikip-history', JSON.stringify(historyArr));
+  renderHistory();
+}
+function renderHistory(){
+  const box = document.getElementById('history');
+  const items = document.getElementById('historyItems');
+  if(historyArr.length === 0){ box.style.display = 'none'; return; }
+  box.style.display = 'block';
+  items.innerHTML = historyArr.map(h =>
+    `<span class="item" onclick="quick('${h.replace(/'/g,"\\'")}')">${h}</span>`
+  ).join('');
+}
+function clearHistory(){
+  historyArr = [];
+  localStorage.removeItem('tikip-history');
+  renderHistory();
+  showToast('Riwayat pencarian dihapus.');
+}
+function cari(){
+  const q = document.getElementById('q').value.trim();
+  if(!q){ showToast('Masukkan kata kunci pencarian dulu.'); return; }
+  saveHistory(q);
+  window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank');
+}
+function quick(t){
+  document.getElementById('q').value = t;
+  cari();
+}
+document.getElementById('q').addEventListener('keypress', function(ev){
+  if(ev.key === 'Enter') cari();
+});
+renderHistory();
+
+// Calculator logic
+let calcExpr = '';
+function calc(v){
+  calcExpr += v;
+  document.getElementById('calcDisplay').textContent = calcExpr || '0';
+}
+function calcClear(){
+  calcExpr = '';
+  document.getElementById('calcDisplay').textContent = '0';
+}
+function calcBack(){
+  calcExpr = calcExpr.slice(0, -1);
+  document.getElementById('calcDisplay').textContent = calcExpr || '0';
+}
+function calcEqual(){
+  try{
+    if(!calcExpr) return;
+    // Allow only digits, arithmetic operators, decimal point, parentheses, and spaces
+    const sanitized = calcExpr.replace(/\s+/g, '');
+    if(!/^[0-9+\-*/().]+$/.test(sanitized)){
+      throw new Error('Ekspresi tidak valid');
+    }
+    const result = Function('"use strict"; return (' + sanitized + ')')();
+    if(typeof result !== 'number' || !isFinite(result)){
+      throw new Error('Hasil tidak valid');
+    }
+    calcExpr = String(result);
+    document.getElementById('calcDisplay').textContent = calcExpr;
+  }catch(e){
+    document.getElementById('calcDisplay').textContent = 'Error';
+    calcExpr = '';
+  }
+}
+
+// Unit converter logic
+function convUpdate(){ document.getElementById('convResult').textContent = ''; }
+function convDo(){
+  const type = document.getElementById('convType').value;
+  const val = parseFloat(document.getElementById('convInput').value);
+  const out = document.getElementById('convResult');
+  if(isNaN(val)){ out.textContent = 'Masukkan angka yang valid.'; return; }
+  let res, unit;
+  switch(type){
+    case 'km': res = val * 1000; unit = 'm'; break;
+    case 'm': res = val / 1000; unit = 'km'; break;
+    case 'kg': res = val * 1000; unit = 'g'; break;
+    case 'g': res = val / 1000; unit = 'kg'; break;
+    case 'c': res = val * 9/5 + 32; unit = '°F'; break;
+    case 'f': res = (val - 32) * 5/9; unit = '°C'; break;
+    case 'cm': res = val / 100; unit = 'm'; break;
+    case 'mcm': res = val * 100; unit = 'cm'; break;
+  }
+  out.textContent = val + ' → ' + res.toFixed(2) + ' ' + unit;
+}
+
+// BMI calculator logic
+function hitungBMI(){
+  const w = parseFloat(document.getElementById('bmiW').value);
+  const h = parseFloat(document.getElementById('bmiH').value) / 100;
+  const res = document.getElementById('bmiResult');
+  const desc = document.getElementById('bmiDesc');
+  if(isNaN(w) || isNaN(h) || h <= 0){ res.textContent = 'Masukkan berat & tinggi yang valid.'; desc.textContent = ''; return; }
+  const bmi = w / (h * h);
+  res.textContent = 'BMI: ' + bmi.toFixed(1);
+  let kategori = '';
+  if(bmi < 18.5) kategori = 'Kurang berat badan';
+  else if(bmi < 25) kategori = 'Normal';
+  else if(bmi < 30) kategori = 'Kelebihan berat badan';
+  else kategori = 'Obesitas';
+  desc.innerHTML = '<b>' + kategori + '</b>';
+}
+
+// To-Do list persisted in localStorage
+let todos = JSON.parse(localStorage.getItem('tikip-todos') || '[]');
+function renderTodos(){
+  const list = document.getElementById('todoList');
+  list.innerHTML = todos.map((t, i) =>
+    `<div class="todo-item ${t.done ? 'done' : ''}">
+      <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTodo(${i})">
+      <span>${t.text}</span>
+      <span class="del" onclick="delTodo(${i})">✕</span>
+    </div>`
+  ).join('');
+  const done = todos.filter(t => t.done).length;
+  const total = todos.length;
+  const pct = total ? (done / total * 100) : 0;
+  document.getElementById('todoProgress').style.width = pct + '%';
+  document.getElementById('todoStat').textContent = total ? `${done} dari ${total} tugas selesai (${pct.toFixed(0)}%)` : 'Belum ada tugas.';
+}
+function addTodo(){
+  const inp = document.getElementById('todoInput');
+  const text = inp.value.trim();
+  if(!text) return;
+  todos.push({ text, done:false });
+  inp.value = '';
+  localStorage.setItem('tikip-todos', JSON.stringify(todos));
+  renderTodos();
+  showToast('Tugas ditambahkan.');
+}
+function toggleTodo(i){
+  todos[i].done = !todos[i].done;
+  localStorage.setItem('tikip-todos', JSON.stringify(todos));
+  renderTodos();
+}
+function delTodo(i){
+  todos.splice(i, 1);
+  localStorage.setItem('tikip-todos', JSON.stringify(todos));
+  renderTodos();
+  showToast('Tugas dihapus.');
+}
+renderTodos();
+document.getElementById('todoInput').addEventListener('keypress', function(ev){
+  if(ev.key === 'Enter') addTodo();
+});
+
+// Quick notes persisted in localStorage
+function saveNote(){
+  const val = document.getElementById('note').value;
+  localStorage.setItem('tikip-note', val);
+  document.getElementById('noteMsg').textContent = 'Catatan tersimpan!';
+  showToast('Catatan tersimpan.');
+  setTimeout(() => document.getElementById('noteMsg').textContent = '', 2000);
+}
+function loadNote(){
+  const val = localStorage.getItem('tikip-note') || '';
+  document.getElementById('note').value = val;
+  document.getElementById('noteMsg').textContent = val ? 'Catatan dimuat.' : 'Belum ada catatan.';
+  setTimeout(() => document.getElementById('noteMsg').textContent = '', 2000);
+}
+function clearNote(){
+  localStorage.removeItem('tikip-note');
+  document.getElementById('note').value = '';
+  document.getElementById('noteMsg').textContent = 'Catatan dihapus.';
+  showToast('Catatan dihapus.');
+  setTimeout(() => document.getElementById('noteMsg').textContent = '', 2000);
+}
+
+// Pomodoro 25:00 timer
+let pomoTime = 25 * 60;
+let pomoInterval = null;
+function pomoRender(){
+  const m = Math.floor(pomoTime / 60).toString().padStart(2,'0');
+  const s = (pomoTime % 60).toString().padStart(2,'0');
+  document.getElementById('pomoDisplay').textContent = m + ':' + s;
+}
+function pomoStart(){
+  if(pomoInterval) return;
+  pomoInterval = setInterval(() => {
+    if(pomoTime > 0){ pomoTime--; pomoRender(); }
+    else { clearInterval(pomoInterval); pomoInterval = null; showToast('Waktu habis! Istirahat dulu.'); }
+  }, 1000);
+}
+function pomoPause(){
+  clearInterval(pomoInterval); pomoInterval = null;
+}
+function pomoReset(){
+  clearInterval(pomoInterval); pomoInterval = null;
+  pomoTime = 25 * 60;
+  pomoRender();
+}
+pomoRender();
+
+// Password generator & clipboard copy
+function generatePassword(){
+  const len = parseInt(document.getElementById('passLen').value) || 12;
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+';
+  let pass = '';
+  for(let i = 0; i < len; i++){
+    pass += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  document.getElementById('passwordBox').textContent = pass;
+  document.getElementById('passMsg').textContent = 'Password dibuat dengan panjang ' + len + ' karakter.';
+  showToast('Password dibuat.');
+}
+function copyPassword(){
+  const pass = document.getElementById('passwordBox').textContent;
+  if(!pass || pass.includes('Klik tombol')){ showToast('Buat password dulu.'); return; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(pass).then(() => {
+      showToast('Password disalin ke clipboard.');
+    }).catch(() => {
+      fallbackCopy(pass);
+    });
+  } else {
+    fallbackCopy(pass);
+  }
+}
+function fallbackCopy(text){
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('Password disalin ke clipboard.');
+  }catch(e){
+    showToast('Gagal menyalin. Salin manual.');
+  }
+}
+
+// Text transformer
+function transformText(mode){
+  const inp = document.getElementById('textInput').value;
+  const out = document.getElementById('textResult');
+  let res = '';
+  if(mode === 'upper') res = inp.toUpperCase();
+  else if(mode === 'lower') res = inp.toLowerCase();
+  else if(mode === 'capital') res = inp.replace(/\b\w/g, c => c.toUpperCase());
+  else if(mode === 'reverse') res = inp.split('').reverse().join('');
+  out.textContent = res || '(teks kosong)';
+}
+
+// Number counter
+let counterVal = 0;
+function counterAdd(n){
+  counterVal += n;
+  document.getElementById('counterDisplay').textContent = counterVal;
+}
+function counterReset(){
+  counterVal = 0;
+  document.getElementById('counterDisplay').textContent = counterVal;
+}
+
+// Color picker preview
+function updateColor(){
+  const c = document.getElementById('colorInput').value;
+  document.getElementById('colorPreview').style.background = c;
+  document.getElementById('colorCode').textContent = c;
+}
+
+// FAQ accordion toggle
+function toggleAccordion(header){
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('.accordion-arrow');
+  body.classList.toggle('open');
+  arrow.classList.toggle('open');
+}
+
+// Quick quiz logic
+const quizData = [
+  { q: 'Apa ibu kota Indonesia?', options: ['Jakarta', 'Bandung', 'Surabaya', 'Medan'], answer: 0 },
+  { q: 'Berapa hasil 7 × 8?', options: ['54', '56', '64', '48'], answer: 1 },
+  { q: 'Planet terdekat dari Matahari?', options: ['Venus', 'Merkurius', 'Bumi', 'Mars'], answer: 1 },
+  { q: 'Bahasa pemrograman untuk web?', options: ['Python', 'JavaScript', 'C++', 'Java'], answer: 1 },
+  { q: 'Berapa jumlah kaki laba-laba?', options: ['6', '8', '10', '12'], answer: 1 }
+];
+let quizIndex = 0;
+let quizScore = 0;
+
+function renderQuiz(){
+  const box = document.getElementById('quizBox');
+  const result = document.getElementById('quizResult');
+  if(quizIndex >= quizData.length){
+    box.innerHTML = `<div class="quiz-question">Kuis selesai! Skor kamu: ${quizScore} / ${quizData.length}</div>
+      <button class="quiz-btn" onclick="resetQuiz()"><svg class="icon icon-sm"><use href="#i-reset"/></svg>Ulangi Kuis</button>`;
+    result.textContent = '';
+    return;
+  }
+  const q = quizData[quizIndex];
+  box.innerHTML = `<div class="quiz-question">${quizIndex + 1}. ${q.q}</div>` +
+    q.options.map((opt, i) =>
+      `<button class="quiz-option" onclick="answerQuiz(${i})">${opt}</button>`
+    ).join('');
+  result.textContent = `Skor: ${quizScore} / ${quizData.length}`;
+}
+
+function answerQuiz(i){
+  const q = quizData[quizIndex];
+  const buttons = document.querySelectorAll('.quiz-option');
+  if(i === q.answer){
+    buttons[i].classList.add('correct');
+    quizScore++;
+    showToast('Benar!');
+  } else {
+    buttons[i].classList.add('wrong');
+    buttons[q.answer].classList.add('correct');
+    showToast('Salah!');
+  }
+  buttons.forEach(b => b.disabled = true);
+  setTimeout(() => { quizIndex++; renderQuiz(); }, 900);
+}
+
+function resetQuiz(){
+  quizIndex = 0;
+  quizScore = 0;
+  renderQuiz();
+}
+renderQuiz();
+
+// Update notification email subscription
+function subscribe(){
+  const e = document.getElementById('email').value.trim();
+  const m = document.getElementById('msg');
+  if(!e || !e.includes('@')){ m.style.color = 'var(--red)'; m.textContent = 'Masukkan email yang valid.'; return; }
+  m.style.color = 'var(--green)';
+  m.textContent = 'Terima kasih! Email ' + e + ' terdaftar untuk notifikasi update TIKIP.';
+  document.getElementById('email').value = '';
+  showToast('Berlangganan berhasil!');
+}
+</script>
+</body>
+</html>
